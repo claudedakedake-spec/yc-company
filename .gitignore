@@ -1,0 +1,16 @@
+# 회사 문서만 올린다. 프로젝트 폴더(BP, MP, SP, Others)는 각자 저장소가 있거나 대상이 아니다.
+/*
+!/.gitignore
+!/YC.md
+!/AGENTS.md
+!/CLAUDE.md
+!/GEMINI.md
+!/회사/
+!/부서/
+!/design/
+!/meetings/
+!/reports/
+*client_secret*
+*.pem
+*.key
+.env*!/.gitattributes
