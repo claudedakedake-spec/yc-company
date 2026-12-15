@@ -25,7 +25,7 @@ test('YC 현황판, 부서와 결재 대기함', async t => {
   assert.ok(projects.some(p => p.name === '야미우치' && p.dept === '게임사업부' && p.estimated && p.status === '운영 중'))
   assert.equal(org.departments.length, 5)
   const education = org.departments.find(d => d.name === '교육사업부')
-  assert.equal(education.staff.find(s => s.name === '준호').team, '일본어 마스터 (주력)')
+  assert.equal(education.staff.find(s => s.name === 'Justin').team, '일본어 마스터 (주력)')
   assert.ok(approvals.some(a => a.id.includes('nginx') && ['대기', '승인', '반려', '보류'].includes(a.status)))
 })
 

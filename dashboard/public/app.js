@@ -44,6 +44,12 @@ async function load({ quiet } = {}) {
   render()
 }
 
+// 이름 앞 글자 = 두뇌 AI (C Claude, X Codex, G Gemini·Antigravity). 둘이 함께 맡는 자리는 기본 개발을 맡는 Claude 쪽
+const PREFIX = { claude: 'C', codex: 'X', antigravity: 'G' }
+const label = (p, full) => {
+  const k = Object.keys(PREFIX).find(a => p.brain.ais.includes(a))
+  return (k ? PREFIX[k] + '.' : '') + (full ? p.name : base(p.name))
+}
 const person = text => people.find(p => text && String(text).startsWith(base(p.name)))
 const head = dept => people.find(p => p.dept === dept && p.role === '부서장')
 const chief = () => people.find(p => p.role === '총괄 기획')
@@ -64,7 +70,7 @@ function avatar(ais, size = '') {
 function chip(p, { role = true } = {}) {
   if (!p) return ''
   return `<button type="button" class="chip" data-person="${esc(p.name)}">${avatar(p.brain.ais)}
-    <span>${esc(base(p.name))}</span>${role ? `<span class="role">${esc(p.role)}</span>` : ''}</button>`
+    <span>${esc(label(p))}</span>${role ? `<span class="role">${esc(p.role)}</span>` : ''}</button>`
 }
 function requester(text) {
   const p = person(text)
@@ -203,7 +209,7 @@ function briefPanel() {
   const b = S.briefing
   const secretary = people.find(p => p.role === '비서')
   return `<section class="panel" aria-labelledby="t-bp"><h2 id="t-bp">오늘 브리핑</h2>
-    ${b ? `<p class="sub">${esc(b.date)} · ${secretary ? esc(base(secretary.name)) : '비서'} 보고</p>
+    ${b ? `<p class="sub">${esc(b.date)} · ${secretary ? esc(label(secretary)) : '비서'} 보고</p>
         <a class="more" href="#/brief">읽기 ${ic('arrow')}</a>`
       : `<p class="sub" style="margin-top:6px">${secretary ? chip(secretary) : ''}</p>
         <p class="sub" style="margin-top:8px">아직 보고가 없습니다. 매일 보고는 자동 운영(4단계)부터 reports/ 폴더에 쌓입니다.</p>`}
@@ -216,7 +222,7 @@ function brief() {
   return `<div class="page-head"><h1>브리핑</h1></div>
     ${b ? `<p class="page-sub">${esc(b.date)} 보고 · reports/ 폴더의 가장 최근 파일</p><div class="prose">${md(b.markdown)}</div>`
       : `<p class="page-sub">비서가 매일 회사 상황을 정리해 올리는 곳입니다.</p>
-        ${empty('아직 올라온 브리핑이 없습니다', '비서 다온이 reports/YYYY-MM-DD.md로 보고를 쓰면 가장 최근 것이 여기 뜹니다.', '매일 보고는 자동 운영(4단계)에서 시작합니다. 그 전까지는 비워 둡니다.')}`}`
+        ${empty('아직 올라온 브리핑이 없습니다', '비서 Dana가 reports/YYYY-MM-DD.md로 보고를 쓰면 가장 최근 것이 여기 뜹니다.', '매일 보고는 자동 운영(4단계)에서 시작합니다. 그 전까지는 비워 둡니다.')}`}`
 }
 
 /* ---------- 조직도 (Who's Who) ---------- */
@@ -242,7 +248,7 @@ function org(sel, focus) {
     t.list.push(p)
   }
   const row = p => `<li class="${focus && p.name === focus ? 'hl' : ''}">${avatar(p.brain.ais, 'm')}
-    <span class="who"><strong>${esc(p.name)}</strong><span>${esc(p.role)}</span></span>
+    <span class="who"><strong>${esc(label(p, true))}</strong><span>${esc(p.role)}</span></span>
     <span class="att">${esc(p.attitude)}</span>
     <span class="brain">${p.brain.ais.map(aiName).join(' · ') || '배정 없음'}</span></li>`
   return `<div class="org">
@@ -437,13 +443,13 @@ function showCard(el) {
   const p = people.find(x => x.name === el.dataset.person)
   if (!p) return
   const line = reportsTo(p)
-  card.innerHTML = `<div class="hc-top">${avatar(p.brain.ais, 'l')}<div><div class="hc-name">${esc(p.name)}</div>
+  card.innerHTML = `<div class="hc-top">${avatar(p.brain.ais, 'l')}<div><div class="hc-name">${esc(label(p, true))}</div>
       <div class="hc-role">${esc(p.role)} · ${esc(p.team || p.dept)}</div></div></div>
     ${p.attitude ? `<p class="hc-quote">${esc(p.attitude)}</p>` : ''}
     <dl class="hc-rows">
       <dt>두뇌</dt><dd>${p.brain.ais.map(aiName).join(' · ') || '배정 없음'}</dd>
       ${p.brain.rule && p.brain.ais.length > 1 ? `<dt>자리 규칙</dt><dd>${esc(p.brain.rule)}</dd>` : ''}
-      <dt>보고</dt><dd class="hc-chain">${line.length ? line.map(x => esc(base(x.name))).join(` ${ic('arrow')} `) + ` ${ic('arrow')} 대표` : '대표'}</dd>
+      <dt>보고</dt><dd class="hc-chain">${line.length ? line.map(x => esc(label(x))).join(` ${ic('arrow')} `) + ` ${ic('arrow')} 대표` : '대표'}</dd>
     </dl>`
   card.hidden = false
   const r = el.getBoundingClientRect()
@@ -492,7 +498,7 @@ function targets() {
     ...views.map(([v, t, k]) => ({ kind: '화면', icon: `<span class="ji">${ic({ inbox: 'inbox', brief: 'brief', org: 'org', board: 'board', meet: 'meet', ideas: 'idea', metrics: 'chart' }[v])}</span>`, title: t, keys: t + ' ' + k + ' ' + v, href: `#/${v}` })),
     ...S.approvals.map(a => ({ kind: '결재 · ' + (a.status || '?'), icon: `<span class="ji">${ic('inbox')}</span>`, title: a.title || a.id, keys: (a.title || '') + ' 결재 ' + a.id, href: `#/inbox/${encodeURIComponent(a.id)}` })),
     ...S.projects.map(p => ({ kind: '서비스', icon: `<span class="ji">${ic('board')}</span>`, title: p.name, sub: p.dept, keys: [p.name, p.dept, p.url, p.folder].join(' '), href: `#/board/${encodeURIComponent(p.name)}` })),
-    ...people.map(p => ({ kind: '직원', icon: avatar(p.brain.ais) || `<span class="ji">${ic('org')}</span>`, title: p.name, sub: p.role, keys: [p.name, p.role, p.dept, p.team, p.brain.ais.join(' ')].join(' '), href: `#/org/${encodeURIComponent(p.dept)}/${encodeURIComponent(p.name)}` }))
+    ...people.map(p => ({ kind: '직원', icon: avatar(p.brain.ais) || `<span class="ji">${ic('org')}</span>`, title: label(p, true), sub: p.role, keys: [label(p, true), p.role, p.dept, p.team, p.brain.ais.join(' ')].join(' '), href: `#/org/${encodeURIComponent(p.dept)}/${encodeURIComponent(p.name)}` }))
   ]
 }
 function drawJump() {
