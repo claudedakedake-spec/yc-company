@@ -13,4 +13,5 @@
 *client_secret*
 *.pem
 *.key
-.env*!/.gitattributes
+.env*
+!/.gitattributes
