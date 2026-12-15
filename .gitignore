@@ -15,3 +15,8 @@
 *.key
 .env*
 !/.gitattributes
+!/approvals/
+!/dashboard/
+dashboard/node_modules/
+!/PRODUCT.md
+!/DESIGN.md
