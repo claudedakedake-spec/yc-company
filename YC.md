@@ -85,7 +85,7 @@ my-app과 nihongo의 관계(옛판/새판인데 my-app이 아직 가장 많이 �
 ### 총괄 직속 (회사 운영 도구)
 | 도구 | 상태 | 위치 |
 |---|---|---|
-| 회사 대시보드 | 사용 중 (2단계 끝) | `dashboard/` — `node dashboard/server.mjs` 후 http://127.0.0.1:4777 |
+| 회사 대시보드 | 사용 중 (2단계 끝, 3단계 진행 중) | `dashboard/` — `node dashboard/server.mjs` 후 http://127.0.0.1:4777 |
 | AI 배정 스크립트 | 사용 중 | `~/.claude/scripts/pick-agent.ps1` |
 
 ### 미분류 (서버에만 있고 YC 폴더에서 못 찾음, 대표 확인 필요)

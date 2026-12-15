@@ -309,14 +309,22 @@ function ideas() {
 function metrics() {
   const live = S.projects.filter(p => tone(p.status) === 'ok' && p.url)
   const gate = S.approvals.find(a => /nginx/i.test(a.id))
+  const days = (S.visits || []).filter(d => d.date >= '2026-12-16') // 12-15는 기록 형식을 바꾼 날이라 하루치가 아니다
+  const last = days.at(-1), week = days.slice(-7)
+  const hosts = p => p.url.split(/,\s*/).map(h => h.toLowerCase())
+  const sum = (d, p) => hosts(p).reduce((n, h) => n + (d.visitors[h] || 0), 0)
+  const cell = p => last ? `<td>${sum(last, p).toLocaleString()}</td><td>${week.reduce((n, d) => n + sum(d, p), 0).toLocaleString()}</td>`
+    : '<td class="blank">집계 전</td><td class="blank">집계 전</td>'
   return `<div class="page-head"><h1>실적·자원</h1></div>
-    <p class="page-sub">실적은 서비스별 방문자 수, 가입자 수, 활동 사용자 수입니다.</p>
+    <p class="page-sub">실적은 서비스별 방문자 수, 가입자 수, 활동 사용자 수입니다. 방문자는 하루 동안 온 (IP, 브라우저) 수에서 봇을 뺀 값입니다.</p>
+    ${gate?.status === '승인' && !last ? `<div class="notice" role="note"><span class="dot warn" aria-hidden="true"></span>
+      <p>${S.visits ? '서버 기록에 사이트 이름을 남기기 시작했습니다(2026-12-15). 첫 하루치는 2026-12-16 자정 넘어 00:30에 집계됩니다.' : '서버에서 방문자 집계를 읽지 못했습니다. SSH 연결을 확인하세요.'}</p></div>` : ''}
     ${gate && gate.status !== '승인' ? `<div class="notice" role="note"><span class="dot warn" aria-hidden="true"></span>
       <p>서버 접속 기록에 사이트 이름이 없어 아직 서비스별로 셀 수 없습니다. <a href="#/inbox">${esc(gate.title)}</a> 결재가 승인되면 다음 날부터 채워집니다.</p></div>` : ''}
     <div class="table-wrap" style="max-height:none"><table class="board">
-      <thead><tr><th>서비스</th><th>등급</th><th>주소</th><th>방문자</th><th>가입자</th><th>활동 사용자</th></tr></thead>
+      <thead><tr><th>서비스</th><th>등급</th><th>주소</th><th>방문자 ${last ? `(${when(last.date)})` : ''}</th><th>최근 ${week.length || 7}일 합</th><th>가입자</th><th>활동 사용자</th></tr></thead>
       <tbody>${live.map(p => `<tr><td class="svc">${esc(p.name)}</td><td>${gradePill(p.grade)}</td><td class="path">${esc(p.url)}</td>
-        <td class="blank">집계 전</td><td class="blank">집계 전</td><td class="blank">집계 전</td></tr>`).join('')}</tbody>
+        ${cell(p)}<td class="blank" title="앱마다 DB를 연결해야 셀 수 있습니다">연결 전</td><td class="blank" title="앱마다 DB를 연결해야 셀 수 있습니다">연결 전</td></tr>`).join('')}</tbody>
     </table></div>
     <h2 class="sec">AI 자원</h2>
     <div style="max-width:520px">${limitsPanel()}</div>`

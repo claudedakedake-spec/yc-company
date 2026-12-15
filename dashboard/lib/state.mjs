@@ -6,6 +6,14 @@ import { promisify } from 'node:util'
 
 const fallback = 'C:\\Users\\lugie\\AppData\\Local\\Programs\\orca\\resources\\bin\\orca.exe'
 let expires = 0, cached
+let visitsExpire = 0, visitsCached
+// 서버(VPS)가 매일 00:30 KST에 쌓는 서비스별 방문자 수. 숫자만 있고 IP는 없다. YC_VPS로 바꿀 수 있다
+async function visits() {
+  const host = process.env.YC_VPS || 'root@72.60.193.223'
+  const { stdout } = await promisify(execFile)('ssh', ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', host,
+    'tail -n 60 /var/lib/yc/visitors.jsonl 2>/dev/null || true'], { timeout: 10000, windowsHide: true })
+  return stdout.split('\n').filter(Boolean).map(line => JSON.parse(line))
+}
 async function resources() {
   const cli = process.env.ORCA_CLI_COMMAND || (existsSync(fallback) ? fallback : 'orca')
   const { stdout } = await promisify(execFile)(cli, ['account', 'list', '--json'],
@@ -100,6 +108,10 @@ export async function state(root) {
     expires = Date.now() + 60000
     cached = resources().catch(() => null)
   }
+  if (Date.now() >= visitsExpire) {
+    visitsExpire = Date.now() + 10 * 60000
+    visitsCached = visits().catch(() => null)
+  }
   const read = (...parts) => readFile(path.join(root, ...parts), 'utf8')
   async function documents(dir, parse) {
     const names = await files(path.join(root, dir))
@@ -128,6 +140,7 @@ export async function state(root) {
     projects: projects(await read('YC.md').catch(() => '')),
     meetings: tables(await read('meetings', 'README.md').catch(() => ''))
       .filter(t => t.section === '목록').map(({ row }) => ({ date: row.날짜, topic: row.주제, decision: row.결정 })),
-    resources: await cached
+    resources: await cached,
+    visits: await visitsCached
   }
 }
