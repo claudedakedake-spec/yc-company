@@ -175,9 +175,6 @@ h2.sec .count { height: 22px; min-width: 22px; font-size: 12px; vertical-align: 
 }
 .chip:hover, .chip:focus-visible { background: var(--bg-low); border-color: #9AA0A6; }
 .chip .role { color: var(--ink-3); }
-.chip .av:hover { animation: none; }
-.chip:hover .av-codex .cursor, .chip:focus-visible .av-codex .cursor { animation: blink .9s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
 
 .hovercard {
   position: fixed; z-index: 50; width: 320px; padding: 16px; border-radius: var(--r-lg);
