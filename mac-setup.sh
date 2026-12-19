@@ -44,4 +44,5 @@ if [ -d ~/claude-config/.git ]; then git -C ~/claude-config pull --ff-only
 else gh repo clone "$OWNER/claude-config" ~/claude-config; fi
 mkdir -p ~/.claude
 cp -R ~/claude-config/skills ~/claude-config/agents ~/.claude/ 2>/dev/null
+echo "스킬·플러그인·MCP는 ~/claude-config/MAC-SETUP.md 를 따라 깐다."
 echo "끝. 비밀 파일(.env, client_secret 등)은 저장소에 없으니 따로 옮겨야 한다."
