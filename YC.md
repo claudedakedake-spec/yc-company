@@ -30,7 +30,7 @@
 | 서비스 | 등급 | 상태 | 폴더 | 주소 | 다음 할 일 |
 |---|---|---|---|---|---|
 | 일본어 마스터 | 주력 | 운영 중 | `BP/nihongo`, `BP/my-app` | jm.gomaru.cloud, japanesemaster.gomaru.cloud | 기록기반(1번 덩어리) 커밋 7f960dc + 쇼츠 피드(/feed) 커밋 a8b9ff8(records-foundation 가지, 기본 꺼짐 JM_FEED, main 합치기·배포 전), 첫 채널 후보 표 `docs/feed-channels-2026-12-18.md`(2026-12-18) → 대표 결재: 처리방침 초안(답 기록·AI 학습·유튜브 쿠키)·시행일 / 쇼츠 채널 후보 표에서 고르기·서버 공용 폴더 → 측정 문제 100개 작성·검토 / 메뉴 4칸·홈 단순화(배치표 확인 먼저) |
-| 구클 알리미 | 주력 | 운영 중 | `BP/구글클래스룸` | gc.gomaru.cloud | 야자 신청 탭(계획: `yaja-plan.md`) |
+| 구클 알리미 | 주력 | 운영 중 | `BP/구글클래스룸` (GitHub 비공개 claudedakedake-spec/gc-alimi, 12-19 첫 커밋) | gc.gomaru.cloud | 야자 신청 탭(계획: `yaja-plan.md`) |
 | Leorn | 육성 | 개발 중 | `BP/Leorn` | leorn.gomaru.cloud | - |
 | 사회 노트 | 하위 | 운영 중 | `SP/공부/사회` | sc.gomaru.cloud | - |
 | 공영 노트 | 하위 | **중지됨** (서버 앱 꺼져 있음) | `SP/공부/공영` | eg.gomaru.cloud | 꺼진 이유 확인 |

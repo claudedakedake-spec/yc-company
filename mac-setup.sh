@@ -16,15 +16,14 @@ cd "$(dirname "$0")"
 OWNER=claudedakedake-spec
 
 # 폴더|저장소|가지 (노트북에서 지금 쓰는 가지)
-# 게임(MP/Game)은 노트북에서만 개발한다(대표 결정, 회사/운영.md)라서 받지 않는다.
-REPOS='BP/Leorn|AI|main
+# 넘기는 것: 주력 서비스(일본어 마스터, 구클 알리미) + 맥에서 개발할 것(Leorn = 자체 모델 첫 사용처)
+#           + 모든 세션의 훅이 쓰는 마인드맵. 나머지는 노트북에만 둔다(대표 결정 2026-12-19).
+# 게임(MP/Game)은 노트북에서만 개발한다(회사/운영.md).
+REPOS='BP/nihongo|nihongo|records-foundation
 BP/my-app|my-app|main
-BP/nihongo|nihongo|records-foundation
-SP/NP|NP|feature/three-modes
-SP/기숙사앱|dorm-app|2026-12-15-기숙사앱
-Others/claude-mindmap|claude-mindmap|main
-Others/claude-model-router|claude-model-router|main
-Others/ai-youtube-project|ai-youtube-project|main'
+BP/구글클래스룸|gc-alimi|main
+BP/Leorn|AI|main
+Others/claude-mindmap|claude-mindmap|main'
 
 git pull --ff-only || echo "!! YC 본사 pull 실패 — 직접 확인"
 
