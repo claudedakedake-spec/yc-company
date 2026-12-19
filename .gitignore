@@ -20,3 +20,4 @@
 dashboard/node_modules/
 !/PRODUCT.md
 !/DESIGN.md
+!/mac-setup.sh

@@ -29,7 +29,7 @@
 ### 교육사업부
 | 서비스 | 등급 | 상태 | 폴더 | 주소 | 다음 할 일 |
 |---|---|---|---|---|---|
-| 일본어 마스터 | 주력 | 운영 중 | `BP/nihongo`, `BP/my-app` | jm.gomaru.cloud, japanesemaster.gomaru.cloud | - |
+| 일본어 마스터 | 주력 | 운영 중 | `BP/nihongo`, `BP/my-app` | jm.gomaru.cloud, japanesemaster.gomaru.cloud | 기록기반(1번 덩어리) 커밋 7f960dc + 쇼츠 피드(/feed) 커밋 a8b9ff8(records-foundation 가지, 기본 꺼짐 JM_FEED, main 합치기·배포 전), 첫 채널 후보 표 `docs/feed-channels-2026-12-18.md`(2026-12-18) → 대표 결재: 처리방침 초안(답 기록·AI 학습·유튜브 쿠키)·시행일 / 쇼츠 채널 후보 표에서 고르기·서버 공용 폴더 → 측정 문제 100개 작성·검토 / 메뉴 4칸·홈 단순화(배치표 확인 먼저) |
 | 구클 알리미 | 주력 | 운영 중 | `BP/구글클래스룸` | gc.gomaru.cloud | 야자 신청 탭(계획: `yaja-plan.md`) |
 | Leorn | 육성 | 개발 중 | `BP/Leorn` | leorn.gomaru.cloud | - |
 | 사회 노트 | 하위 | 운영 중 | `SP/공부/사회` | sc.gomaru.cloud | - |
@@ -37,7 +37,7 @@
 | 노트필기 | 하위 | 운영 중 | `SP/공부/노트필기` | nt.gomaru.cloud | - |
 | 워드마스터 | 하위 | 운영 중 | `SP/성우단어` | word.gomaru.cloud | - |
 | python-lab | 하위 | 개발 중 (추정) | `SP/공부/정보` | - | - |
-| 기숙사앱 | 하위 | 구상 | `SP/기숙사앱` | dorm.gomaru.cloud (DNS만) | 구현 계획 검토·실행 방식 결정 (대표), 세탁실 방식(12-16) |
+| 기숙사앱 | 하위 | 개발 중 | `SP/기숙사앱` (GitHub 비공개 claudedakedake-spec/dorm-app) | https://dorm.gomaru.cloud (12-17 배포, pm2 dorm·3050) | 친구 저장소의 점호·상벌점·명단 CSV 합쳐 배포(12-17). 세탁실 현황판 배포(12-18). 여러 기기·학생 비밀번호 완성(12-18, 미배포). 다음: 비밀번호 기능 배포, 세탁 기본 시간 받기, AI 검사 키 결재, 친구와 저장소 하나로 정리 |
 
 my-app과 nihongo의 관계(옛판/새판인데 my-app이 아직 가장 많이 고쳐짐)는 확인 필요.
 
@@ -80,7 +80,10 @@ my-app과 nihongo의 관계(옛판/새판인데 my-app이 아직 가장 많이 �
 ### AI과학실험부
 | 실험 | 상태 | 폴더 |
 |---|---|---|
-| 영랭 (한국어 프로그래밍 언어) | 개발 중 | `Others/OS_AI_LAN` |
+| YC 자체 AI 모델 (첫 모델 Y1 Berry, 첫 사용처 Leorn 멘토) | 1차 실험 준비, 맥미니 도착 후 실행 | `부서/실험/2026-12-17-yc-자체모델-1차.md` |
+| Leorn 실험 | 자체 모델 실험과 함께 진행 | `부서/실험/` |
+| AI 사고실험 탐구 | 주제 정하는 중 | `부서/실험/` |
+| 영랭 (한국어 프로그래밍 언어) | 보류 (한참 뒤에, 대표 지시 2026-12-17) | `Others/OS_AI_LAN` |
 
 ### 총괄 직속 (회사 운영 도구)
 | 도구 | 상태 | 위치 |

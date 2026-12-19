@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일본어 마스터 새 기획안</title>
+<meta name="claude:search" content="일본어 학습 앱 「일본어 마스터」의 새 기획안과 디자인 개선안을 결재용으로 정리한 문서. 세계 언어학습 앱 조사, 부서 회의, 반박을 거쳐 A·B·C 세 안과 대표가 고를 결정 여섯 가지, 추천 로드맵(영역 노선망과 역 도장)에 내 항목을 더하는 방식를 보여 준다. 새 홈 화면 휴대폰 시안, 메뉴 정리표, 실제 이용 수 막대가 들어 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14121c);--ink:light-dark(#17131f,#efecf6);--mute:light-dark(#5d5868,#a8a2b6);--line:light-dark(#e4e0ec,#2c2838);--v:light-dark(#6c4fd8,#a995ff);--vbg:light-dark(#6c4fd8,#2a2147);--vink:#fff;--soft:light-dark(#f3f0fc,#1d1929);--seal:#ec6a92;--coral:#ee6b52}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08;margin:0 0 18px;font-weight:700}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 10px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{font-size:clamp(17px,2vw,20px);color:var(--mute)}
+.sub{color:var(--mute);margin-bottom:26px}
+[lang=ja]{font-family:"Zen Maru Gothic",sans-serif}
+a{color:var(--v)}
+.scroll{overflow-x:auto;display:flex;gap:18px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;white-space:nowrap}
+.scroll a{flex:none;text-decoration:none;color:var(--mute)}.scroll a:hover{color:var(--v)}
+@media(min-width:900px){.scroll{position:sticky;top:0;background:var(--bg);z-index:5}}
+html{scroll-padding-top:72px}
+/* hero */
+.hero{background:var(--vbg);color:var(--vink)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero .lede{color:#e6defc}
+.seal{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:9px;background:var(--coral);color:#fff;font:700 24px "Noto Serif JP",serif;margin-bottom:18px}
+.ask{margin-top:24px;border-top:1px solid #ffffff40;padding-top:18px}
+.ask b{display:block;font-size:15px;color:#d9cfff;margin-bottom:6px;font-weight:500}
+.ask ol{margin:0;padding-left:20px}.ask li{margin:4px 0}
+.rec{display:inline-block;background:#fff;color:#4a33b0;font-size:13px;font-weight:700;padding:1px 8px;border-radius:5px;margin-left:6px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+/* phone */
+.phone{width:min(330px,100%);margin:0 auto;background:#faf9fe;color:#17131f;border-radius:40px;padding:14px;box-shadow:0 0 0 9px #0f0b1c,0 30px 60px #0007;font-size:13.5px;line-height:1.45}
+.ph-top{display:flex;align-items:center;gap:8px;padding:6px 8px 10px;border-bottom:1px solid #ebe7f4}
+.ph-top .s{width:26px;height:26px;border-radius:6px;background:var(--coral);color:#fff;display:grid;place-items:center;font:700 15px serif}
+.ph-top .gap{flex:1}.ph-top .score{font-weight:700;color:#6c4fd8}
+.ph-body{padding:12px 8px}
+.ph-date{color:#7d778a;font-size:12px}.ph-hi{font-size:18px;font-weight:700;margin:2px 0 12px}
+.set{background:#6c4fd8;color:#fff;border-radius:16px;padding:14px}
+.set .t{font-weight:700;font-size:15px}.set .m{color:#e3dbff;font-size:12.5px;margin:4px 0 10px}
+.bar{height:7px;border-radius:9px;background:#ffffff40;overflow:hidden}.bar i{display:block;height:100%;width:40%;background:#fff}
+.set .btn{margin-top:12px;background:#fff;color:#4a33b0;border-radius:12px;text-align:center;padding:11px;font-weight:700}
+.set .d{font-size:12px;color:#e3dbff;margin-top:9px}
+.ruler{margin:16px 0 4px;position:relative;height:30px}
+.ruler .ln{position:absolute;left:0;right:0;top:14px;height:2px;background:#d8d2e6}
+.ruler span{position:absolute;top:20px;font-size:10.5px;color:#7d778a;transform:translateX(-50%)}
+.ruler .me{position:absolute;top:2px;left:38%;transform:translateX(-50%);width:24px;height:24px;border-radius:6px;background:var(--coral);color:#fff;display:grid;place-items:center;font:700 13px serif}
+.ruler .goal{position:absolute;top:5px;left:58%;width:2px;height:18px;background:#6c4fd8}
+.ph-cap{font-size:12.5px;color:#5d5868;margin-top:14px}
+.ph-day{border-top:1px solid #ebe7f4;margin-top:12px;padding-top:10px}
+.ph-nav{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;border-top:1px solid #ebe7f4;padding-top:10px;font-size:12px;color:#7d778a}
+.ph-nav b{color:#6c4fd8}
+.note{font-size:13px;color:#cfc4fb;text-align:center;margin-top:16px}
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:8px 0 34px}
+.fig{border-top:3px solid var(--ink);padding-top:10px}
+.fig b{display:block;font-size:clamp(34px,4.6vw,48px);line-height:1;font-variant-numeric:tabular-nums}
+.fig span{color:var(--mute);font-size:15px}
+@media(max-width:640px){.facts{grid-template-columns:minmax(0,1fr)}}
+.rows{display:grid;gap:7px;max-width:760px}
+.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
+.row .tr{height:16px;background:var(--soft);border-radius:4px;overflow:hidden}
+.row .tr i{display:block;height:100%;background:var(--v)}
+.row .tr i.lo{background:light-dark(#c9bff0,#4b3f7a)}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.alt{background:var(--soft)}
+/* grid of cards w/o boxes */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 36px}
+.col h3{display:flex;gap:10px;align-items:baseline}
+.col .k{font:700 22px "Zen Maru Gothic",sans-serif;color:var(--v)}
+.col ul{margin:6px 0 0;padding-left:18px}.col li{margin:3px 0}
+/* ranked tech */
+.rank{display:grid;gap:0;border-top:1px solid var(--line)}
+.rk{display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,.9fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rk .n{font-size:34px;font-weight:700;color:var(--v);line-height:1}
+.rk .why{color:var(--mute);font-size:15px}
+.rk .fail{font-size:14px;color:var(--mute)}.rk .fail b{color:var(--seal);font-weight:500}
+@media(max-width:760px){.rk{grid-template-columns:2.4em minmax(0,1fr)}.rk .fail{grid-column:2}}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:26px 40px}
+.ft{padding-top:12px;border-top:2px solid var(--v)}
+.ft .when{font-size:13px;color:var(--mute)}
+.ft .scene{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:15px;margin:8px 0}
+/* nav map */
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tab{border-radius:14px;padding:16px;background:var(--bg);border:1px solid var(--line)}
+.tab h3{color:var(--v)}
+.tab ul{list-style:none;margin:8px 0 0;padding:0;font-size:15px}.tab li{padding:5px 0;border-top:1px solid var(--line)}
+.tab li small{display:block;color:var(--mute);font-size:13px}
+.top{margin-top:14px;font-size:15px}
+@media(max-width:900px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.map{grid-template-columns:minmax(0,1fr)}}
+.before{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 22px}
+.before span{font-size:13.5px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--mute)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px;margin-top:10px}
+.rules div{border-left:3px solid var(--v);padding-left:12px;font-size:15.5px}
+/* options */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.op{border:1px solid var(--line);border-radius:14px;padding:20px}
+.op.pick{border:2px solid var(--v);background:var(--soft)}
+.op .tag{font-size:13px;font-weight:700;color:var(--v)}
+.op dl{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:4px 10px;font-size:15px;margin:10px 0 0}
+.op dt{color:var(--mute)}.op dd{margin:0}
+.meter{display:flex;gap:3px;margin-top:4px}.meter i{width:18px;height:7px;border-radius:3px;background:var(--line)}.meter i.on{background:var(--v)}
+@media(max-width:900px){.opts{grid-template-columns:minmax(0,1fr)}}
+/* decisions */
+.dec{display:grid;gap:0;border-top:1px solid var(--line)}
+.dc{display:grid;grid-template-columns:2.4em minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.dc .n{font-weight:700;font-size:22px;color:var(--v)}
+.dc .r{font-size:15px}.dc .r b{color:var(--v)}
+.dc .y{font-size:14.5px;color:var(--mute)}
+@media(max-width:760px){.dc{grid-template-columns:2em minmax(0,1fr)}.dc .y{grid-column:2}}
+.chg li{margin:6px 0}
+.chg{padding-left:20px;max-width:900px}
+.rm{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.rm{grid-template-columns:minmax(0,1fr)}}
+.rm .phone{box-shadow:0 0 0 9px #1c1630,0 20px 40px #0003}
+.stage{border:1px solid #ebe7f4;border-radius:12px;padding:9px 11px;margin-top:8px;display:grid;grid-template-columns:1fr auto;gap:2px 8px}
+.stage span{color:#7d778a;font-size:12px}
+.stage.done{opacity:.55}.stage.now{border:2px solid #6c4fd8}.stage.now span{color:#6c4fd8;font-weight:700}
+.stage.mine{border-style:dashed;border-color:#b9acee}
+.stage ul{grid-column:1/-1;list-style:none;margin:6px 0 0;padding:0;font-size:12.5px}
+.stage li{display:flex;justify-content:space-between;gap:6px;padding:3px 0;border-top:1px solid #f0edf6}
+.stage li em{font-style:normal;color:#7d778a}.stage li.ok{color:#4a33b0}
+.stage .add{grid-column:1/-1;margin-top:6px;color:#6c4fd8;font-weight:700;font-size:12.5px}
+.free{margin-top:10px;font-size:12px;color:#5d5868;background:#f3f0fc;border-radius:10px;padding:8px 10px}
+.layers{display:grid;gap:18px}.layers div{border-left:3px solid var(--v);padding-left:14px}
+.line{position:relative;margin:10px 0 0 4px;padding-left:4px}
+.line:before{content:"";position:absolute;left:15px;top:12px;bottom:12px;width:4px;border-radius:4px;background:linear-gradient(#6c4fd8 0 42%,#d8d2e6 42%)}
+.st{position:relative;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:7px 0}
+.st .dot{width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid #d8d2e6;display:grid;place-items:center;font-style:normal;z-index:1}
+.st.got .dot{border-radius:7px;background:#ee6b52;border-color:#ee6b52;color:#fff;font:700 14px "Zen Maru Gothic",sans-serif;transform:rotate(-6deg)}
+.st.now .dot{border-color:#6c4fd8;background:#6c4fd8;color:#fff;font:700 14px "Zen Maru Gothic",sans-serif}
+.st.side{margin-left:22px}.st.side .dot{width:22px;height:22px;border-style:dashed;border-color:#b9acee;margin-left:4px}
+.st b{display:block;font-size:13.5px}.st small{color:#7d778a;font-size:11.5px}
+.st.now b{color:#4a33b0}.st .go{display:inline-block;margin-top:6px;background:#6c4fd8;color:#fff;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700}
+.vs{overflow-x:auto}.vs table{border-collapse:collapse;width:100%;font-size:15px;min-width:520px}
+.vs th,.vs td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.vs td:first-child{color:var(--mute);white-space:nowrap}.vs td:last-child{color:var(--ink);font-weight:500}.vs th:last-child{color:var(--v)}
+.net{display:grid;grid-template-columns:34px repeat(4,minmax(0,1fr));gap:6px 4px;margin:12px 0 6px}
+.net .hd{font-size:10.5px;color:#7d778a;text-align:center}
+.net .lv{font-size:11px;color:#7d778a;align-self:center;font-variant-numeric:tabular-nums;line-height:1.1}.net .lv em{display:block;font-style:normal;font-size:9.5px;color:#b0a9c0}
+.cell{position:relative;height:34px;display:grid;place-items:center}
+.cell:before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:3px;margin-left:-1.5px;background:#e3dff0}
+.cell i{position:relative;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #d8d2e6;display:grid;place-items:center;font:normal 700 12px "Zen Maru Gothic",sans-serif}
+.cell.g i{border-radius:6px;background:#ee6b52;border-color:#ee6b52;color:#fff;transform:rotate(-6deg)}
+.cell.f i{border-radius:6px;background:#f6c9bf;border-color:#f6c9bf;color:#fff;transform:rotate(-6deg)}
+.cell.n i{border-color:#6c4fd8;background:#6c4fd8;box-shadow:0 0 0 4px #6c4fd833}
+.cell.o i{border-color:#6c4fd8}
+.cell.g:before,.cell.f:before,.cell.n:before{background:#6c4fd8}
+.lg{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:#7d778a;margin-bottom:8px}
+.lg .k{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.lg .k.g{background:#ee6b52}.lg .k.f{background:#f6c9bf}.lg .k.n{background:#6c4fd8;border-radius:50%}
+.pick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px solid #ebe7f4;padding:8px 0;font-size:12.5px}
+.pick b{color:#4a33b0}.pick.re b{color:#d2506f}
+.pick .go{margin-left:auto;background:#6c4fd8;color:#fff;border-radius:9px;padding:5px 10px;font-size:12px;font-weight:700}
+.pick .go.ghost{background:#fff;color:#6c4fd8;border:1px solid #c9bff0}
+.foot{font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+code{font-size:.9em;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+ <div class="in">
+  <div>
+   <div class="seal" lang="ja">日</div>
+   <h1>일본어 마스터는 「버튼 하나, 정직한 숫자 하나」로 간다</h1>
+   <p class="lede">세계 언어 앱 50여 개를 조사하고 부서 회의를 거친 결론입니다. 홈 화면은 「오늘 세트」 하나로 줄이고, 실력은 JMPS 하나로 보여 줍니다. 차별점은 AI가 아니라 한국어 화자를 위한 한자 읽기 기록과 검증된 실력 점수에서 나옵니다.</p>
+   <div class="ask">
+    <b>대표님이 정할 것 (결재함: approvals/2026-12-16-일본어마스터-기획안.md)</b>
+    <ol>
+     <li>진행 방식 A·B·C <span class="rec">추천 B</span></li>
+     <li>측정 문제 100개에 점수를 줄지 <span class="rec">추천: 안 줌</span></li>
+     <li>두 사이트의 문제 통계를 합칠지 <span class="rec">추천: 따로</span></li>
+     <li>JLPT 합격 예측을 보여 줄지 <span class="rec">추천: 안 함</span></li>
+     <li>내 로드맵: 추천 + 내가 더하기 + 자유 공부 <span class="rec">대표 의견 반영</span></li>
+     <li>홈에서 랭킹을 뺄지 <span class="rec">추천: 한 줄만</span></li>
+    </ol>
+   </div>
+  </div>
+  <div>
+   <div class="phone" aria-label="새 홈 화면 시안 (390px 휴대폰)">
+    <div class="ph-top"><div class="s" lang="ja">日</div><div class="gap"></div><span aria-hidden="true">⌕</span><span class="score">412</span></div>
+    <div class="ph-body">
+     <div class="ph-date">12월 16일 화요일</div>
+     <div class="ph-hi">오늘은 14분이면 돼요</div>
+     <div class="set">
+      <div class="t">오늘 세트</div>
+      <div class="m">복습 18 · 새 단어 6 · 문법 1 · 측정 1</div>
+      <div class="bar"><i></i></div>
+      <div class="btn">이어서 하기 · 2 / 5</div>
+      <div class="d">N3 목표 · 시험까지 D-201</div>
+     </div>
+     <div class="ruler" aria-label="JMPS 눈금자"><div class="ln"></div><div class="goal"></div><div class="me" lang="ja">日</div>
+      <span style="left:4%">N5</span><span style="left:24%">N4</span><span style="left:50%">N3</span><span style="left:74%">N2</span><span style="left:95%">N1</span></div>
+     <div class="ph-cap">412 · N4 후반(추정) · 근거 문제 37개</div>
+     <div class="ph-day">오늘의 일본어 <span lang="ja">猫の手も借りたい</span> ›</div>
+    </div>
+    <div class="ph-nav"><b>오늘</b><span>연습</span><span>읽기</span><span>나</span></div>
+   </div>
+   <p class="note">새 홈 화면 시안 · 숫자는 예시입니다</p>
+  </div>
+ </div>
+</section>
+
+<nav class="scroll" aria-label="문서 안 이동">
+ <a href="#fact">실제 이용</a><a href="#learn">조사에서 배운 것</a><a href="#tech">우리만의 기술</a><a href="#plan">새 기획</a><a href="#roadmap">내 로드맵</a><a href="#design">디자인 개선안</a><a href="#options">A·B·C</a><a href="#decide">결정 6가지</a><a href="#changed">반박으로 바뀐 것</a>
+</nav>
+
+<section class="band" id="fact">
+ <div class="in">
+  <h2>실제로 쓰이는 입구는 두 개뿐이다</h2>
+  <p class="sub">서버 DB를 읽기 전용으로 셌습니다(2026-12-16, 최근 30일, 관리자 제외, 숫자만 봄).</p>
+  <div class="facts">
+   <div class="fig"><b>21</b><span>jm 가입 회원 (활동 7명)</span></div>
+   <div class="fig"><b>6</b><span>japanesemaster 가입 회원 (활동 5명)</span></div>
+   <div class="fig"><b>16→2</b><span>기능 16개 중 꾸준히 쓰이는 것</span></div>
+  </div>
+  <h3>jm.gomaru.cloud 기능별 이용 수 (30일)</h3>
+  <div class="rows" id="usage"></div>
+  <p class="sub" style="margin-top:14px">읽어주기 143건이 두 사이트에서 똑같이 나온 이유는 아직 확인하지 못했습니다. 활동 회원이 12명뿐이라 A/B 실험은 할 수 없고, JMPS 난이도도 한동안 회원 답이 아니라 급수로 정한 시작값으로 계산해야 합니다. 로컬 모델을 파인튜닝할 회원 데이터도 아직 거의 없습니다. 그래서 지금 1순위는 <b>회원이 다시 오게 하는 것</b>입니다.</p>
+ </div>
+</section>
+
+<section class="band alt" id="learn">
+ <div class="in">
+  <h2>잘되는 앱은 약속이 하나다</h2>
+  <p class="sub">조사 네 갈래의 핵심만 추렸습니다. 원문 링크는 meetings/research/2026-12-16-*.md에 있습니다.</p>
+  <div class="cols" id="learnCols"></div>
+ </div>
+</section>
+
+<section class="band" id="tech">
+ <div class="in">
+  <h2>우리만의 기술은 시간이 쌓여야 생기는 것부터</h2>
+  <p class="sub">남이 같은 결과를 내려면 검수 노동과 누적 기록이 얼마나 필요한지를 기준으로 순위를 매겼습니다(Codex 반박안을 바탕으로 총괄이 다듬음).</p>
+  <div class="rank" id="rank"></div>
+ </div>
+</section>
+
+<section class="band alt" id="plan">
+ <div class="in">
+  <h2>새 기획: 앱이 도는 한 바퀴</h2>
+  <p class="sub">측정 → 오늘 세트 → 답 하나하나 기록 → JMPS 변화 → 멘토 한마디. 아래 기능은 모두 이 한 바퀴 안에 들어갑니다.</p>
+  <div class="feat" id="feat"></div>
+ </div>
+</section>
+
+<section class="band" id="roadmap">
+ <div class="in">
+  <h2>내 로드맵: 길은 추천하되, 정해진 것만 시키지 않는다</h2>
+  <p class="sub">2026-12-16 대표 의견 반영. 처음 들어오면 할 일이 바로 보이게 개인 로드맵을 기본으로 깔고, 그 로드맵에 하고 싶은 것을 더하거나 로드맵 밖에서 자유롭게 공부할 수도 있게 한다. 듀오링고처럼 정해진 길만 걸어야 하는 답답함을 피한다.</p>
+  <div class="rm">
+   <div class="phone" aria-label="내 노선도 시안">
+    <div class="ph-top"><div class="s" lang="ja">日</div><div class="gap"></div><span class="score">내 노선도</span></div>
+    <div class="ph-body">
+     <div class="ph-date">목표 N3 · 하루 20분 · 도장 14개 · 도장 점수 +280</div>
+     <div class="net">
+      <span class="hd" style="text-align:left">JMPS</span><span class="hd">단어선</span><span class="hd">한자선</span><span class="hd">문법선</span><span class="hd">읽기선</span>
+      <span class="lv">0<em>N5</em></span><span class="cell g"><i lang="ja">語</i></span><span class="cell g"><i lang="ja">字</i></span><span class="cell g"><i lang="ja">文</i></span><span class="cell g"><i lang="ja">読</i></span><span class="lv">100</span><span class="cell g"><i lang="ja">数</i></span><span class="cell g"><i lang="ja">日</i></span><span class="cell g"><i lang="ja">は</i></span><span class="cell g"><i lang="ja">話</i></span><span class="lv">200<em>N4</em></span><span class="cell g"><i lang="ja">食</i></span><span class="cell f"><i lang="ja">漢</i></span><span class="cell g"><i lang="ja">た</i></span><span class="cell g"><i lang="ja">店</i></span><span class="lv">300</span><span class="cell g"><i lang="ja">単</i></span><span class="cell o"><i></i></span><span class="cell n"><i></i></span><span class="cell o"><i></i></span><span class="lv">400<em>N3</em></span><span class="cell n"><i></i></span><span class="cell "><i></i></span><span class="cell o"><i></i></span><span class="cell "><i></i></span><span class="lv">500</span><span class="cell "><i></i></span><span class="cell "><i></i></span><span class="cell "><i></i></span><span class="cell "><i></i></span><span class="lv">600<em>N2</em></span><span class="cell "><i></i></span><span class="cell "><i></i></span><span class="cell "><i></i></span><span class="cell "><i></i></span>
+     </div>
+     <div class="lg" style="margin-top:-2px">… 1000까지 · 옆의 N 표시는 참고용 JLPT 위치(추정)</div>
+     <div class="lg"><span><i class="k g"></i>도장</span><span><i class="k f"></i>다시 타기 권함</span><span><i class="k n"></i>추천 다음 역</span></div>
+     <div class="pick"><b>오늘 추천</b> 문법선 300역 · て형 <span class="go">타기</span></div>
+     <div class="pick"><b>단어선 400역</b>도 같이 타는 중 <span class="go ghost">이어 가기</span></div>
+     <div class="pick re"><b>다시 타기</b> 한자선 200역 · 최근 읽기 3개 틀림 <span class="go ghost">복습</span></div>
+    </div>
+   </div>
+   <div>
+    <div class="layers">
+     <div><h3>① 추천 로드맵 (기본)</h3><p>목표(JLPT 급수·시험일 또는 일반 마스터), 하루 분량, 첫 진단 결과로 단계 3~6개를 만든다. 단계마다 할 것은 지금 있는 기능(단어·문법·한자·읽기·모의시험)에 연결한다. 매일의 「오늘 세트」는 이 로드맵에서 나온다. 처음 들어온 사람이 다음에 뭘 할지 고민하지 않게 하는 장치다.</p></div>
+     <div><h3>② 내가 더하는 항목</h3><p>"애니 대사로 공부", "매일 뉴스 1편", "한자 쓰기"처럼 하고 싶은 것을 로드맵에 붙인다. 붙이는 방법은 두 가지다. <b>버튼으로 바로 추가</b>(AI 없음, 지금 있는 기능 목록에서 고름)와 <b>멘토와 상의</b>(왜 하고 싶은지 말하면 멘토가 어느 단계에, 주 몇 번 넣을지 제안하고, 버튼을 눌러야 들어감). 더한 항목도 오늘 세트에 순서대로 섞인다.</p></div>
+     <div><h3>③ 자유 공부</h3><p>지금처럼 연습·읽기 칸에서 아무거나 한다. 막지 않는다. 대신 답 하나하나가 기록되니까(1번 덩어리) 로드맵이 그만큼 알아서 채워진다. 자유롭게 공부했다고 손해 보지 않는다.</p></div>
+    </div>
+    <h3 style="margin-top:26px">한 칸씩 나아가는 느낌은 가져오고, 모양과 규칙은 우리 것으로: 노선망과 역 도장</h3>
+    <p>노선은 한 줄이 아니라 <b>노선망</b>이다. 영역마다 노선이 있고(단어선·한자선·문법선·읽기선), 역은 <b>JMPS 눈금</b>을 따라 이어진다(0역 → 100역 → … → 1000역). JLPT 급수는 기준이 아니라 노선 옆에 붙은 참고 표시일 뿐이다. 그래서 같은 N4 안에서도 300역과 350역처럼 실력 차이가 보인다. 여러 노선을 동시에 탈 수 있다. 추천 경로는 색으로 보여 주지만, 어느 노선의 어느 역에서든 탈 수 있다.</p>
+    <ul class="chg">
+     <li><b>도장 = 실력 확인:</b> 그 역의 문제를 <b>처음 푼 답</b>으로 일정 비율 이상 맞혀야 찍힌다. 맞힌 답이 이틀 이상에 걸쳐 있어야 하며, 하루에 몰아 푼 답이나 다시 푼 답은 세지 않는다. 기준은 3번 덩어리(JMPS)에서 정한다.</li>
+     <li><b>도장 = 점수:</b> 도장 하나에 <b>20점</b>, 한 번만 준다(대표 결정). 랭킹 총점에 들어간다. 몰아 풀기를 막으려고 버닝데이 배수는 적용하지 않는다.</li>
+     <li><b>다시 타기(복습):</b> 도장 받은 역도 언제든 다시 탈 수 있다. 다시 푼 문제는 평소 퀴즈 점수 규칙을 따른다. 한동안 안 타서 잊은 것이 보이면 도장이 흐려지고 「다시 타기 권함」이 뜬다. 이미 받은 점수는 빼앗지 않는다.</li>
+    </ul>
+    <div class="vs scroll-x"><table>
+     <thead><tr><th></th><th>듀오링고</th><th>일본어 마스터</th></tr></thead>
+     <tbody>
+      <tr><td>모양</td><td>구불구불한 한 줄 길</td><td>영역 노선 4개 × JMPS 눈금 역으로 된 노선망(JLPT는 참고 표시). 지나온 역에 日 도장</td></tr>
+      <tr><td>다음 칸 열기</td><td>레슨을 끝내야 열림</td><td>실력(JMPS 근거)이 확인되면 도장. 아는 역은 짧은 확인으로 바로 건너뜀</td></tr>
+      <tr><td>내 마음대로</td><td>정해진 길만</td><td>여러 노선을 동시에 타고 어느 역에서든 탈 수 있음. 寄り道(들렀다 가는 역)로 내 항목 추가. 노선 밖에서 한 자유 공부도 역에 쌓임</td></tr>
+      <tr><td>틀렸을 때</td><td>하트·에너지가 줄어 막힘</td><td>막지 않음. 틀린 것은 복습으로 돌아옴</td></tr>
+      <tr><td>모으는 재미</td><td>연속 학습 불꽃, 리그</td><td>도장첩 + 도장마다 한 번 20점(랭킹 총점에 들어감)</td></tr>
+      <tr><td>지난 단원</td><td>다시 연습할 수 있음</td><td>다시 타기. 잊으면 도장이 흐려지며 복습을 권함(점수는 유지)</td></tr>
+      <tr><td>역 안의 내용</td><td>모두 같은 레슨</td><td>같은 역이라도 내 약점에 맞춰 오늘 세트 내용이 바뀜</td></tr>
+     </tbody></table></div>
+    <p class="sub" style="margin-top:10px">다른 안도 있었다: 서도·유도의 단·급(10급 → 초단) 승급, 홋카이도에서 오키나와까지 가는 일본 지도 여행. 노선망을 고른 이유는 두 가지다. 영역 4개(JMPS와 같은 단어·한자·문법·읽기) × JMPS 눈금 표가 390px 휴대폰 한 화면에 들어간다. 그리고 「여러 노선 타기·들렀다 가기」로 자유 공부를 자연스럽게 넣을 수 있다.</p>
+    <h3 style="margin-top:22px">총괄 의견: 그대로 하면 생길 문제 셋과 막는 법</h3>
+    <ul class="chg">
+     <li><b>자유를 너무 앞에 두면 처음의 막막함이 돌아온다.</b> 그래서 첫 화면은 언제나 로드맵의 「오늘 세트」 하나이고, 자유 공부와 항목 추가는 두 번째 층에 둔다. 선택지를 늘리되 처음 보이는 것은 늘리지 않는다.</li>
+     <li><b>멘토를 통해서만 추가할 수 있게 하면 5번 덩어리(멘토)까지 이 기능을 못 쓴다.</b> AI 비용도 든다. 그래서 버튼으로 바로 추가하기를 먼저 만들고(4번 덩어리), 멘토와 상의하기는 그 위에 얹는다(5번).</li>
+     <li><b>더한 항목이 많으면 하루 분량이 넘친다.</b> 하루 20분을 고른 사람이 항목을 다섯 개 더하면 못 끝내고 지친다. 서버가 시간 예산을 계산해 넘치면 「이번 주 안에」로 돌리고, 멘토는 무엇을 빼거나 늦출지 제안한다.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="design">
+ <div class="in">
+  <h2>디자인: 기능은 그대로, 입구는 4칸</h2>
+  <p class="sub">지금은 기능 목록(6묶음)과 아래 5칸이 겹쳐 있고, 처음 보이는 입구가 17개입니다. 기능은 하나도 지우지 않고, 주소(URL)도 그대로 둡니다.</p>
+  <h3>지금 (처음 보이는 입구 17개)</h3>
+  <div class="before" id="before"></div>
+  <h3>바꾼 뒤 (아래 4칸 + 위쪽 돋보기 · 처음 보이는 입구 10개)</h3>
+  <div class="map" id="map"></div>
+  <p class="top"><b>위쪽 돋보기 = 사전·한자.</b> 어느 화면에서든 단어를 누르거나 돋보기를 누르면 아래 시트가 올라오고, 닫으면 원래 자리로 돌아갑니다. 음독 규칙은 한자 검색 결과 안의 「한국 음으로 짐작하기」로 옮깁니다.</p>
+  <h3 style="margin-top:30px">시각 언어 규칙</h3>
+  <div class="rules" id="rules"></div>
+ </div>
+</section>
+
+<section class="band alt" id="options">
+ <div class="in">
+  <h2>세 가지 진행 방식 중 B를 권합니다</h2>
+  <p class="sub">기간과 비용은 Claude가 주 개발을 맡는다는 전제로 잡은 추정치입니다.</p>
+  <div class="opts" id="opts"></div>
+ </div>
+</section>
+
+<section class="band" id="decide">
+ <div class="in">
+  <h2>대표님이 정할 여섯 가지</h2>
+  <p class="sub">2번은 오늘 승인하신 기록기반 설계서를 바꾸는 일이라, 1번 덩어리를 구현하기 전에 정해야 합니다.</p>
+  <div class="dec" id="dec"></div>
+ </div>
+</section>
+
+<section class="band alt" id="changed">
+ <div class="in">
+  <h2>반박과 사실 확인으로 바뀐 것</h2>
+  <ul class="chg" id="chg"></ul>
+ </div>
+</section>
+
+<section class="band foot">
+ <div class="in">
+  <p>만든 과정: 조사 4건(Claude가 맡음. Antigravity가 사용 한도에 걸려서 대신함) → 부서 5명이 각자 의견서(Claude) → 반박(Codex gpt-6.3-astra) → 총괄 정리(Claude). 원본: <code>meetings/2026-12-16-jm-기획/</code>, <code>meetings/research/</code>. 기간·비용과 로컬 모델 성능은 추정입니다. Reddit 본문, 앱스토어 리뷰 일부, 知乎·小红书 본문은 직접 열지 못해 검색 결과 요약에 기댔습니다.</p>
+ </div>
+</section>
+
+<script>
+{
+const usage=[["읽어주기",143],["홈",117],["JLPT",96],["오늘의 일본어",27],["퀴즈 모음",14],["끝말잇기",12],["단어장",11],["일본 문화",8],["통계",4],["문법",4],["사전",4],["가나",3],["지역",2],["음독",1],["뉴스",1]];
+const max=143;
+document.getElementById('usage').innerHTML=usage.map(([k,n])=>`<div class="row"><span>${k}</span><span class="tr"><i class="${n<20?'lo':''}" style="width:${Math.max(1,n/max*100)}%"></i></span><em>${n}</em></div>`).join('');
+
+const learn=[
+ ["英","영어권 (앱 14개)",["WaniKani는 한자, Bunpro는 문법을 직접 쳐서 답하기, jpdb는 \"이 작품 단어 몇 %\"처럼 각자 특기가 분명하다","기능을 다 넣은 Renshuu는 \"최악의 UI\"라는 평을 받았다. 혼잡한 화면은 실제로 회원이 떠나는 이유다","AI 회화 앱 불만은 \"발음을 안 고쳐 줌·너무 관대함·문법 설명이 틀림\"에 몰려 있다"]],
+ ["日","일본 (12개)",["J-CAT은 IRT로 문제를 골라 내다가 추정 오차가 줄면 시험을 끝낸다. 단, 약점 진단 도구는 아니다","mikan(30초)·スタディサプリ(3분)처럼 짧게 끊고, 복습 일정은 앱이 정한다","MOJi·Mazii는 업데이트 뒤 \"단순함을 잃었다\"는 반발을 샀다"]],
+ ["中","중국 (10개 안팎)",["墨墨는 잊기 직전인 단어만 복습시키고 하루 학습량을 조절하게 해서 좋은 평을 받는다. 약점은 재미가 없다는 것","\"알아보기는 하는데 쓰지 못함\" 불만 → 고르기 → 떠올리기 → 쓰기 3단 승급 제안","보충권 판매, 외울 단어 수에 상한을 두는 유료 모델은 가져오지 않는다"]],
+ ["韓","한국 (12개)",["큰 앱은 영어 중심이다. 다만 한국어 일본어 AI 앱(Meshclass·톡미)은 이미 있다","실제로는 일단공부·Anki 덱·Todaii를 쓴다. 불만은 한자 읽기 표시 부족과 쌓이는 복습량","산타는 \"짧은 진단 → 예측 점수 → 맞춤 문제\" 구조를 데이터 없이 규칙 기반으로 시작했다"]]
+];
+document.getElementById('learnCols').innerHTML=learn.map(([k,t,l])=>`<div class="col"><h3><span class="k" lang="${k==='韓'?'ko':'ja'}">${k}</span>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const rank=[
+ ["한국어 화자 한자 읽기 사다리","실제로 잘못 읽은 기록 → 검수한 한국 한자음 힌트 → 처음 보는 문장에서 혼자 읽는지 다시 확인. 단어마다 성공하면 그 단어만 후리가나를 끈다. 음독 규칙 데이터는 이미 있다","일반 해설과 효과 차이가 없으면 순위를 내린다"],
+ ["정직한 JMPS","모든 첫 답으로 계산(Elo + 4지선다 찍기 보정). 측정 문제 100개는 기준점으로 쓴다. 근거가 모자라면 \"측정 중\", 숫자 옆에는 근거로 쓴 문제 수","급수 평균보다 다음 답을 더 잘 예측하지 못하면 이름만 남는다"],
+ ["단어 하나, 복습 세 갈래","흩어진 기억 저장소 5곳을 단어 번호 하나로 묶는다. 일정은 뜻·읽기·쓰기별로 따로 두고 복습 상한을 둔다. 기사 속 단어와도 연결","단순한 중복 제거에 그치면 쉽게 따라 한다"],
+ ["사실을 고정한 멘토","서버가 사실 문장(대상·맞고 틀림·횟수·기간)을 정하고, 모델은 말투만 고른다. 밤에 미리 쓰고, 오류 사례 모음을 계속 쌓는다","모델 설치와 성격 고르기만으로는 차별점이 약하다"],
+ ["오늘 세트 · 4칸 · 도장 눈금","보고 따라 하기 쉽다. 대신 회원이 가장 먼저 체감한다","체감용이라 만드는 순서는 가장 앞"]
+];
+document.getElementById('rank').innerHTML=rank.map(([t,w,f],i)=>`<div class="rk"><div class="n">${i+1}</div><div><h3>${t}</h3><div class="why">${w}</div></div><div class="fail"><b>실패로 보는 조건</b><br>${f}</div></div>`).join('');
+
+const feat=[
+ ["오늘 세트","4번 덩어리 · 1판은 바로","앱을 열면 버튼 하나. 「이어서 하기」를 누르면 밀린 복습(상한 있음) → 새 단어 → 문법 → 측정 1문제가 카드로 이어진다. 하루 10/20/30분에 맞춰 카드 수가 바뀐다","끝나면 결과 한 장(오늘 한 것, 틀린 것 2개, 내일 예고). 티어 승급 연출은 세트 중간이 아니라 결과 화면에서. 기존 오늘 할 일 보상(+20) 조건은 그대로 두고, 세트를 끝낸 것과 따로 표시한다"],
+ ["첫 3분 진단과 목표","3번 덩어리","\"N 몇이세요?\" 대신 목표(JLPT 합격 / 일반 마스터) → 하루 분량 → 짧은 적응형 문제","로그인한 회원만 정식으로 측정한다. 비회원은 체험 문제만. 결과는 \"N4 후반(추정) · 근거 문제 9개\"까지만 말하고 합격 예측은 하지 않는다"],
+ ["JMPS 눈금자","3번 덩어리","홈에 N5~N1 눈금 한 줄. 내 자리에 日 도장, 목표 자리에 선. 누르면 단어·한자·문법·읽기 막대 4개와 \"왜 이 점수인지\"","티어·랭킹(놀이 점수)과 섞지 않는다. 모의시험의 급수 판정도 JMPS 하나로 합친다"],
+ ["한자 읽기 사다리","3~4번 사이 작은 실험","한자를 잘못 읽으면 \"한국 음 학(學)→がく\" 같은 검수한 힌트. 다음 주에 처음 보는 문장으로 혼자 읽는지 다시 확인","단어마다 성공 이력이 쌓이면 그 단어만 후리가나를 끈다. 누르면 바로 보이고, 항상 표시를 켤 수도 있다. 한국어판 전용"],
+ ["복습 빚 상한","4번 덩어리","\"오늘 복습 30개 · 밀린 84개는 4일에 나눠요\". 설정은 여유 / 보통 / 시험 직전 하나","같은 단어라도 뜻·읽기·쓰기 복습은 따로. 오늘 목록에서 같은 과제는 겹치지 않게"],
+ ["글 속 단어 누르기","4번 이후","뉴스·문화 글에서 단어를 누르면 아래 시트(뜻·읽기·담기)가 올라오고, 닫으면 제자리로","측정 문제에서는 제출한 뒤에야 뜻이 열린다. 단어를 본 비율을 읽기 실력으로 치지 않는다"],
+ ["멘토 = 기록 해설자","5번 덩어리","틀린 문제에서 힌트 1 → 힌트 2 → 답과 해설. 아침 홈에 2~3줄: \"이번 주 は/が를 6번 중 4번 틀렸어요. 오늘 세트에 3문제 넣을까요? [넣기]\"","버튼을 눌러야만 바뀐다. 사실 문장은 서버가 정하고, 맥미니 첫 판은 파인튜닝 없이 기본 모델로 시작한다"]
+];
+document.getElementById('feat').innerHTML=feat.map(([t,w,s,d])=>`<div class="ft"><h3>${t}</h3><div class="when">${w}</div><div class="scene">${s}</div><p>${d}</p></div>`).join('');
+
+const before=["가나 익히기","1일 1 일본어","JLPT","문법","퀴즈 모음","모의시험","타자 연습","단어장·복습","학습 통계","사전·한자","음독 규칙","일본 문화","일본뉴스","일본 지역","끝말잇기","패치노트","랭킹·출석"];
+document.getElementById('before').innerHTML=before.map(x=>`<span>${x}</span>`).join('');
+
+const map=[
+ ["오늘",[["오늘 세트","홈 = 계획표"],["JMPS 눈금자","누르면 나 > 실력"],["오늘의 일본어","한 줄"]]],
+ ["연습",[["문제 풀기","JLPT·모의시험·일챌을 한 화면에, 다른 퀴즈(/quiz)는 그 안 한 줄"],["복습","단어장·오답 노트"],["가나",""],["문법 노트","틀린 문제에서 바로 연결"],["더 해 보기 (접힘)","타자 연습·끝말잇기"]]],
+ ["읽기",[["뉴스","쉬운 판이 기본"],["일본 이야기","문화·지역 탭"],["지난 표현","1일 1 일본어 모음"]]],
+ ["나",[["실력","JMPS + 학습 통계"],["겨루기","랭킹·티어·현상수배·출석"],["설정과 소식","멘토·알림·패치노트·설명서·의견"]]]
+];
+document.getElementById('map').innerHTML=map.map(([t,l])=>`<div class="tab"><h3>${t}</h3><ul>${l.map(([a,b])=>`<li>${a}${b?`<small>${b}</small>`:''}</li>`).join('')}</ul></div>`).join('');
+
+const rules=["주색 보라 #6c4fd8는 단색으로만 쓴다. 그라데이션·빛 번짐·유리 효과는 쓰지 않는다. 분홍은 틀림과 「다시」에만","한 화면에 색이 찬 블록은 하나만(홈에서는 오늘 세트). 나머지는 가는 선과 여백으로 나눈다","허브 화면(연습·읽기·나)은 같은 모양 타일을 반복하지 않고 한 줄 목록으로. 숫자가 있는 줄(복습 18)만 강조한다","日 도장은 장식이 아니라 기능으로 쓴다: 눈금자의 내 위치, 세트 완료 도장, 멘토 머리글자","이모지 꼬리표(🔥·🎯)는 글자나 한자 한 글자(燃·追)로 바꾼다. 숫자는 고정폭이라 바뀔 때 흔들리지 않는다","390px 휴대폰이 기준이다. 큰 버튼은 엄지가 닿는 높이에 56px로. 영어판의 긴 문구도 함께 확인한다"];
+document.getElementById('rules').innerHTML=rules.map(x=>`<div>${x}</div>`).join('');
+
+const m=(n)=>`<span class="meter">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</span>`;
+const opts=[
+ ["A","화면 먼저","기존 기능만 조합해 오늘 세트와 4칸 메뉴부터 바꾼다. 학습 엔진은 그 뒤에",1,2,1,"혼잡이 가장 빨리 풀린다","오늘 세트를 나중에 다시 만든다. 우리만의 기술이 늦어진다","약 1~2주",false],
+ ["B","엔진과 화면 함께","승인한 7덩어리 순서는 그대로 둔다. 메뉴 4칸과 홈 단순화만 1번(기록기반)과 동시에 한다(고치는 파일이 겹치지 않음). 오늘 세트 1판은 기존 복습·퀴즈로 만들고, JMPS가 들어오면 2판으로 바꾼다",3,3,2,"혼잡은 빨리 풀리고 그동안 데이터가 쌓인다. 우리만의 기술이 순서대로 붙는다","일이 두 갈래로 동시에 돌아 검토할 양이 는다. 측정 문제 검수에 대표 시간 약 8시간","1~4번 덩어리 약 4~6주",true],
+ ["C","AI 먼저","AI 연결부와 멘토를 앞당겨 \"AI 일본어 앱\"으로 먼저 내보인다",2,4,4,"겉보기에 새롭고 홍보하기 쉽다","경쟁 앱이 이미 하고 있고, 조사에서 불만이 가장 몰린 영역이다. 근거로 쓸 데이터도 없다(활동 12명). 혼잡은 그대로","비슷 + API 비용이 계속 나감",false]
+];
+document.getElementById('opts').innerHTML=opts.map(([k,t,d,v,c,r,pro,con,time,pick])=>`<div class="op${pick?' pick':''}"><div class="tag">${k}안${pick?' · 총괄 추천':''}</div><h3>${t}</h3><p>${d}</p><dl><dt>효과</dt><dd>${m(v)}</dd><dt>품</dt><dd>${m(c)}</dd><dt>위험</dt><dd>${m(r)}</dd><dt>장점</dt><dd>${pro}</dd><dt>단점</dt><dd>${con}</dd><dt>기간</dt><dd>${time}</dd></dl></div>`).join('');
+
+const dec=[
+ ["진행 방식","<b>B</b> (A·C 중에서도 고를 수 있음)","혼잡 해결과 데이터 쌓기를 동시에 할 수 있는 유일한 안이다. 승인한 순서도 깨지 않는다"],
+ ["측정 문제 100개 점수","<b>(나) 점수 없이</b> JMPS 변화와 도장으로 보상 / (가) 지금 설계대로 +2/−1·버닝데이","측정 문제는 평생 한 번만 풀어서, 사전을 찾아 푼 답이 섞이면 되돌릴 수 없다. 활동 회원이 12명이라 몇 명만 그래도 기준이 틀어진다. 반대 의견(Codex): 먼저 관찰해 보고 문제가 보이면 바꾸자"],
+ ["두 사이트 통계","<b>따로</b> / 합산","같은 문제라도 영어판은 번역 때문에 난이도가 달라진다. 영어판은 측정 카드를 숨기기로 이미 정했다"],
+ ["JLPT 합격 예측","<b>안 함</b> / 함","듣기가 빠진 자체 척도라 \"합격선까지 38점\"은 근거가 없다. 실제 JLPT 결과를 입력한 회원 자료가 쌓인 뒤에 다시 정한다"],
+ ["내 로드맵 방식","<b>추천 로드맵 기본 + 버튼으로 바로 더하기(4번) + 멘토와 상의해 더하기(5번) + 자유 공부는 로드맵에 자동 반영</b>","대표 의견(정해진 것만 하는 답답함 없이)을 그대로 살리되, 멘토가 나오기 전에도 쓸 수 있게 버튼 추가를 먼저 만든다. 하루 시간 예산을 넘는 항목은 \"이번 주 안에\"로 돌린다"],
+ ["홈의 랭킹","<b>한 줄만</b>(\"오늘 내 순위 n위 ›\"), 나머지는 나 > 겨루기 / 지금처럼","홈은 오늘 세트에 집중시킨다. 랭킹을 좋아하는 회원을 위해 바로가기 한 줄은 남긴다"]
+];
+document.getElementById('dec').innerHTML=dec.map(([t,r,y],i)=>`<div class="dc"><div class="n">${i+1}</div><div><h3>${t}</h3><div class="r">${r}</div></div><div class="y">${y}</div></div>`).join('');
+
+const chg=[
+ "\"한국어로 일본어를 가르치는 AI 앱은 빈자리\"는 틀렸다. Meshclass·톡미·OCAT·카나타가 이미 있다. 그래서 \"한국 최초\"는 쓰지 않고, 차별점을 기술 순위표에서 찾는다",
+ "중국 앱의 \"고리대금\" 인용은 출처에서 확인되지 않아 근거에서 뺐다. 복습량 불만 자체는 MOJi·말해보카 리뷰로 확인된다",
+ "같은 단어를 \"카드 하나, 기억 하나\"로 합치자는 안은 고쳤다. 뜻 고르기를 맞혔다고 읽기 복습까지 미뤄지면 안 되므로, 단어 번호는 같이 쓰고 일정은 갈래별로 둔다",
+ "멘토 문장을 숫자로만 검사하면 \"4개 오답\"을 \"4개 정답\"으로 뒤집은 오류를 놓친다. 그래서 서버가 사실 문장을 먼저 확정한다",
+ "비회원이 푼 진단 기록은 로그인할 때 옮길 방법이 없다(승인한 설계 기준). 비회원은 체험 문제만, 정식 측정은 로그인한 뒤에",
+ "퀴즈 모음은 없애지 않고 연습 안으로 옮긴다. 지명·문화·단어장 퀴즈를 고르던 길이 끊기지 않게",
+ "기록기반 설계서 기술 보완(결재 불필요): answers(user_id, key) 색인, 점수 요청 한 번을 한 트랜잭션으로, 하루 3,000줄 상한을 넘어도 측정 문제를 다시 점수로 세지 않게",
+ "로컬 모델 첫 판은 파인튜닝이 아니라 기본 모델 + 서버 통계 근거로 시작한다. 학습에 쓸 회원 데이터가 아직 거의 없다"
+];
+document.getElementById('chg').innerHTML=chg.map(x=>`<li>${x}</li>`).join('');
+}
+</script>
+</body>
+</html>
