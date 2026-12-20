@@ -29,7 +29,7 @@
 ### 교육사업부
 | 서비스 | 등급 | 상태 | 폴더 | 주소 | 다음 할 일 |
 |---|---|---|---|---|---|
-| 일본어 마스터 | 주력 | 운영 중 | `BP/nihongo`, `BP/my-app` | jm.gomaru.cloud, japanesemaster.gomaru.cloud | 기록기반(1번 덩어리) 커밋 7f960dc + 쇼츠 피드(/feed) 커밋 a8b9ff8(records-foundation 가지, 기본 꺼짐 JM_FEED, main 합치기·배포 전), 첫 채널 후보 표 `docs/feed-channels-2026-12-18.md`(2026-12-18) → 대표 결재: 처리방침 초안(답 기록·AI 학습·유튜브 쿠키)·시행일 / 쇼츠 채널 후보 표에서 고르기·서버 공용 폴더 → 측정 문제 100개 작성·검토 / 메뉴 4칸·홈 단순화(배치표 확인 먼저) |
+| 일본어 마스터 | 주력 | 운영 중 | `BP/nihongo`, `BP/my-app` | jm.gomaru.cloud, japanesemaster.gomaru.cloud | 12-20 records-foundation(기록기반+쇼츠 피드) main 합침(b8a23ca), **배포 보류**: 대표가 모두 승인했지만 처리방침 시행일은 나중에 정함 → 시행일 결정·공지 띠 만들기 전엔 배포 금지. 쇼츠: 대표가 고른 채널 12개+영상 6개 `server/feed-seed.json`, 자동 재생·소리·자막 끔·전체 화면(쇼츠/가로 다른 배치)·쇼츠 확대 잘림 고침·본 영상 다시 안 나옴+시청 기록 `/feed/history` (커밋·GitHub 올림 48289bf, 배포 안 함). 맥미니 SSH 키 서버 미등록 → 등록 뒤 공용 폴더 `/var/lib/jm-feed`·채널 넣기 / 측정 문제 100개 / 메뉴 4칸·홈 단순화 |
 | 구클 알리미 | 주력 | 운영 중 | `BP/구글클래스룸` (GitHub 비공개 claudedakedake-spec/gc-alimi, 12-19 첫 커밋) | gc.gomaru.cloud | 야자 신청 탭(계획: `yaja-plan.md`) |
 | Leorn | 육성 | 개발 중 | `BP/Leorn` | leorn.gomaru.cloud | - |
 | 사회 노트 | 하위 | 운영 중 | `SP/공부/사회` | sc.gomaru.cloud | - |
