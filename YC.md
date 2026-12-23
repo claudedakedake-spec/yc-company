@@ -65,6 +65,7 @@ my-app과 nihongo의 관계(옛판/새판인데 my-app이 아직 가장 많이 �
 | AI Terminal | 하위 | 개발 중 | `SP/screen-ask` |
 | ai-secretary | 하위 | 개발 중 | `Others/ai-secretary` |
 | file-cleaner | 하위 | 개발 중 | `Others/file-cleaner` |
+| YDeb (약속 점검·계산 시험) | 하위 | 개발 중 | `Others/ydeb` (GitHub 비공개 claudedakedake-spec/ydeb, 계획 `docs/plan.md`). 12-23 2단계 2-1~2-5(.ydeb 읽기·정확한 셈·입력·앱 함수 부르기·`ydeb 시험`) `stage-2` 가지에 올림, 시험 160개 통과. 다음: 2-6·2-7 구클에 붙여 필요 내신 버그를 스스로 찾는지 확인 |
 | claude-mindmap | 하위 | 사용 중 | `Others/claude-mindmap` |
 | claude-model-router | 하위 | 개발 중 | `Others/claude-model-router` |
 
