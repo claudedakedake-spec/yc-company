@@ -65,7 +65,7 @@ my-app과 nihongo의 관계(옛판/새판인데 my-app이 아직 가장 많이 �
 | AI Terminal | 하위 | 개발 중 | `SP/screen-ask` |
 | ai-secretary | 하위 | 개발 중 | `Others/ai-secretary` |
 | file-cleaner | 하위 | 개발 중 | `Others/file-cleaner` |
-| YDeb (약속 점검·계산 시험) | 하위 | 개발 중 | `Others/ydeb` (GitHub 비공개 claudedakedake-spec/ydeb, 계획 `docs/plan.md`). 12-24 맥 준비 M0~M2와 2단계 2-1~2-7 끝(`stage-2` 가지, 시험 169개 통과), 구클 고장 시험 8개 맥에서 모두 맞음(`gc-alimi`의 `ydeb-mac`). 구클 계산 약속은 `ydeb-calc` 가지(7일 재기 뒤 합치고 재승인). 다음: **결재 대기** M3(정기 점검을 맥으로), 1-A(사라지는 알림 고치기). 2-8은 일본어 마스터 `jmps-score`가 main에 합쳐진 뒤, 독립 검수는 Codex 로그인 뒤 |
+| YDeb (약속 점검·계산 증명 언어) | 하위 | 개발 중, 맥 정기 점검 운영 중 | `Others/ydeb` (GitHub 비공개 claudedakedake-spec/ydeb, 계획 `docs/plan.md`). 12-24: `.ydeb`가 프로그래밍 언어가 됨 — `방법:`·Z3 증명·앱과 대조·TypeScript 만들기 끝(`stage-3` 가지). 맥에 정기 점검 설치(`점검/`: 첫 화면 7개 1시간마다, 구클·일본어 계산 1일 2번, 보고서 `~/.ydeb/reports`). **결재 대기**: 구클 알림 다시 보내기(`push-retry`)·입시 반올림(`round-fix`) 배포, 일본어 복습 간격(`ydeb` 가지) main 합치기. 막힘: 맥 공개키 서버 등록(M3 나머지). 다음: 독립 검수, 효과 재기 3-7 |
 | claude-mindmap | 하위 | 사용 중 | `Others/claude-mindmap` |
 | claude-model-router | 하위 | 개발 중 | `Others/claude-model-router` |
 

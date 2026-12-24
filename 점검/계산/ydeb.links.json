@@ -1,0 +1,10 @@
+{
+  "names": {
+    "구클 계산": {
+      "command": "node run.mjs 구클"
+    },
+    "일본어 계산": {
+      "command": "node run.mjs 일본어"
+    }
+  }
+}

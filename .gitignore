@@ -10,6 +10,7 @@
 !/design/
 !/meetings/
 !/reports/
+!/점검/
 *client_secret*
 *.pem
 *.key
