@@ -1,4 +1,4 @@
-// GitHub main의 코드를 점검 전용 복사본(~/.ydeb/apps)에 받아 "ydeb 시험"을 돌린다. 작업 폴더는 건드리지 않는다.
+// GitHub main의 코드를 점검 전용 복사본(~/.ydeb/apps)에 받아 "ydeb test"을 돌린다. 작업 폴더는 건드리지 않는다.
 // 종료 코드: 0 모두 지켜짐, 1 깨졌거나 모름, 2 준비 실패
 import { execFileSync, spawnSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -7,8 +7,8 @@ import path from 'node:path'
 const HOME = process.env.YDEB_DIR ?? path.join(process.env.HOME, '.ydeb')
 const APPS = {
   // promises: 약속 파일이 아직 main에 없을 때 가져올 가지
-  구클: { repo: 'https://github.com/claudedakedake-spec/gc-alimi.git', promises: 'ydeb-calc', files: ['구클계산.ydeb', 'ydeb/calc.ts'] },
-  일본어: { repo: 'https://github.com/claudedakedake-spec/nihongo.git', promises: 'ydeb', files: ['일본어계산.ydeb', 'ydeb/calc.ts'], install: true },
+  구클: { repo: 'https://github.com/claudedakedake-spec/gc-alimi.git', promises: 'ydeb-calc', files: ['admission.ydeb', 'ydeb/calc.ts'] },
+  일본어: { repo: 'https://github.com/claudedakedake-spec/nihongo.git', promises: 'ydeb', files: ['learning.ydeb', 'ydeb/calc.ts'], install: true },
 }
 const name = process.argv[2]
 const app = APPS[name]
