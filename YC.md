@@ -34,10 +34,10 @@
 | Leorn | 육성 | 개발 중 | `BP/Leorn` | leorn.gomaru.cloud | - |
 | 사회 노트 | 하위 | 운영 중 | `SP/공부/사회` | sc.gomaru.cloud | - |
 | 공영 노트 | 하위 | **중지됨** (서버 앱 꺼져 있음) | `SP/공부/공영` | eg.gomaru.cloud | 꺼진 이유 확인 |
-| 노트필기 | 하위 | 운영 중 | `SP/공부/노트필기` | nt.gomaru.cloud | - |
+| 노트필기 | 하위 | **보관** (없앤 프로젝트, 12-24 대표 확인) | `SP/공부/노트필기` | nt.gomaru.cloud | - |
 | 워드마스터 | 하위 | 운영 중 | `SP/성우단어` | word.gomaru.cloud | - |
 | python-lab | 하위 | 개발 중 (추정) | `SP/공부/정보` | - | - |
-| 기숙사앱 | 하위 | 개발 중 | `SP/기숙사앱` (GitHub 비공개 claudedakedake-spec/dorm-app) | https://dorm.gomaru.cloud (12-17 배포, pm2 dorm·3050) | 친구 저장소의 점호·상벌점·명단 CSV 합쳐 배포(12-17). 세탁실 현황판 배포(12-18). 여러 기기·학생 비밀번호 완성(12-18, 미배포). 다음: 비밀번호 기능 배포, 세탁 기본 시간 받기, AI 검사 키 결재, 친구와 저장소 하나로 정리 |
+| 기숙사앱 | 하위 | **보관** (없앤 프로젝트, 12-24 대표 확인) | `SP/기숙사앱` (GitHub 비공개 claudedakedake-spec/dorm-app) | https://dorm.gomaru.cloud (12-17 배포, pm2 dorm·3050) | - |
 
 my-app과 nihongo의 관계(옛판/새판인데 my-app이 아직 가장 많이 고쳐짐)는 확인 필요.
 
@@ -76,7 +76,7 @@ my-app과 nihongo의 관계(옛판/새판인데 my-app이 아직 가장 많이 �
 | 클로드 자동화 (텔레그램 알림) | 하위 | 사용 중 | `SP/클로드 자동화` | - |
 | 유튜브 광고 새로고침 | 하위 | 개발 중 | `MP/Bot/youtube-refresh` | - |
 | 움직이는 배경화면 | 하위 | 개발 중 | `MP/Bot/wallpaper` | - |
-| 블로그 자동화 | 하위 | 구상 | - | - |
+| 블로그·릴스 자동화 (OPENVIEW) | 하위 | 개발 중 | `Others/openview` (GitHub 비공개 claudedakedake-spec/openview, 클라우드판 openview-cloud) | openviewkr.blogspot.com, openview.tistory.com. 12-24 맥미니로 옮김(`mac-mini` 가지, 시험 27개 통과, 원고·릴스 제작 확인). 다음: 노트북 queue·결재 문서 옮기기, 맥 예약 켜기와 GitHub 예약 끄기 결재, Blogger 연결 |
 
 ### AI과학실험부
 | 실험 | 상태 | 폴더 |
