@@ -29,7 +29,7 @@
 ### 교육사업부
 | 서비스 | 등급 | 상태 | 폴더 | 주소 | 다음 할 일 |
 |---|---|---|---|---|---|
-| 일본어 마스터 | 주력 | 운영 중 | `BP/nihongo`, `BP/my-app` | jm.gomaru.cloud, japanesemaster.gomaru.cloud | 12-20 records-foundation(기록기반+쇼츠 피드) main 합침(b8a23ca), **12-24 대표: 완성되는 대로·묶어서 배포해도 됨** → 답 기록은 `JM_RECORDS`, 쇼츠는 `JM_FEED` 스위치로 꺼 둔 채 main 배포 가능(시험 90개 통과). 완성되면 바로 GitHub main에 올리고, 서버 배포는 대표가 노트북에서. 스위치 켜기는 처리방침 시행일·공지 띠 뒤에. jm은 옛 버전이라 올리기 전 공지 7일 필요, japanesemaster 먼저. 쇼츠: 대표가 고른 채널 12개+영상 6개 `server/feed-seed.json`, 자동 재생·소리·자막 끔·전체 화면(쇼츠/가로 다른 배치)·쇼츠 확대 잘림 고침·본 영상 다시 안 나옴+시청 기록 `/feed/history` (커밋·GitHub 올림 48289bf, 배포 안 함). 맥미니 SSH 키 서버 미등록 → 등록 뒤 공용 폴더 `/var/lib/jm-feed`·채널 넣기 / **메뉴 4칸(오늘·연습·읽기·나)·홈 단순화 끝, GitHub 올림(0c42b1e, 12-24), 노트북 배포 대기** / 다음: 측정 문제 100개(대표 검수 필요) |
+| 일본어 마스터 | 주력 | 운영 중 | `BP/nihongo`, `BP/my-app` | jm.gomaru.cloud, japanesemaster.gomaru.cloud | 12-20 records-foundation(기록기반+쇼츠 피드) main 합침(b8a23ca), **12-24 대표: 완성되는 대로·묶어서 배포해도 됨** → 답 기록은 `JM_RECORDS`, 쇼츠는 `JM_FEED` 스위치로 꺼 둔 채 main 배포 가능(시험 90개 통과). 완성되면 바로 GitHub main에 올리고, 서버 배포는 대표가 노트북에서. 스위치 켜기는 처리방침 시행일·공지 띠 뒤에. jm은 옛 버전이라 올리기 전 공지 7일 필요, japanesemaster 먼저. 쇼츠: 대표가 고른 채널 12개+영상 6개 `server/feed-seed.json`, 자동 재생·소리·자막 끔·전체 화면(쇼츠/가로 다른 배치)·쇼츠 확대 잘림 고침·본 영상 다시 안 나옴+시청 기록 `/feed/history` (커밋·GitHub 올림 48289bf, 배포 안 함). 맥미니 SSH 키 서버 미등록 → 등록 뒤 공용 폴더 `/var/lib/jm-feed`·채널 넣기 / **메뉴 4칸(0c42b1e)과 유명 앱 비교로 다시 만든 디자인(2a706ad) GitHub 올림(12-24), 대표 화면 확인 → 노트북 배포 대기** / 다음: 측정 문제 100개(대표 검수 필요) |
 | 구클 알리미 | 주력 | 운영 중 | `BP/구글클래스룸` (GitHub 비공개 claudedakedake-spec/gc-alimi, 12-19 첫 커밋) | gc.gomaru.cloud | 야자 신청 탭(계획: `yaja-plan.md`) |
 | Leorn | 육성 | 개발 중 | `BP/Leorn` | leorn.gomaru.cloud | - |
 | 사회 노트 | 하위 | 운영 중 | `SP/공부/사회` | sc.gomaru.cloud | - |
