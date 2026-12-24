@@ -65,7 +65,7 @@ my-app과 nihongo의 관계(옛판/새판인데 my-app이 아직 가장 많이 �
 | AI Terminal | 하위 | 개발 중 | `SP/screen-ask` |
 | ai-secretary | 하위 | 개발 중 | `Others/ai-secretary` |
 | file-cleaner | 하위 | 개발 중 | `Others/file-cleaner` |
-| YDeb (약속 점검·계산 증명 언어) | 하위 | 개발 중, 맥 정기 점검 운영 중 | `Others/ydeb` (GitHub 비공개 claudedakedake-spec/ydeb, 계획 `docs/plan.md`). 12-24: `.ydeb`가 프로그래밍 언어가 됨 — 영어 코드 문법(`fn`·`ensure`)·Z3 증명·앱과 대조·TypeScript 만들기 끝(`stage-3` 가지). 맥에 정기 점검 설치(`점검/`: 첫 화면 7개 1시간마다, 구클·일본어 계산 1일 2번, 보고서 `~/.ydeb/reports`). **결재 대기**: 구클 알림 다시 보내기(`push-retry`)·입시 반올림(`round-fix`) 배포, 일본어 복습 간격(`ydeb` 가지) main 합치기. 막힘: 맥 공개키 서버 등록(M3 나머지). 다음: 독립 검수, 효과 재기 3-7 |
+| YDeb (약속 점검·계산 증명 언어) | 하위 | 개발 중, 맥 정기 점검 운영 중 | `Others/ydeb` (GitHub 비공개 claudedakedake-spec/ydeb, 계획 `docs/plan.md`). 12-24: `.ydeb`가 프로그래밍 언어가 됨 — 영어 코드 문법(`fn`·`ensure`)·Z3 증명·앱과 대조·TypeScript 만들기 끝(`stage-3` 가지). 맥에 정기 점검 설치(`점검/`: 첫 화면 7개 1시간마다, 구클·일본어 계산 1일 2번, 보고서 `~/.ydeb/reports`). 12-24 결재: 구클 알림·반올림 수정 main 합침(f8dc258, **서버 배포는 노트북에서 남음**), 일본어 복습 간격 main 합침(059a854, 노트북 배포 대기). 막힘: 맥 공개키 서버 등록(M3 나머지). 다음: 독립 검수, 효과 재기 3-7 |
 | claude-mindmap | 하위 | 사용 중 | `Others/claude-mindmap` |
 | claude-model-router | 하위 | 개발 중 | `Others/claude-model-router` |
 
@@ -76,7 +76,7 @@ my-app과 nihongo의 관계(옛판/새판인데 my-app이 아직 가장 많이 �
 | 클로드 자동화 (텔레그램 알림) | 하위 | 사용 중 | `SP/클로드 자동화` | - |
 | 유튜브 광고 새로고침 | 하위 | 개발 중 | `MP/Bot/youtube-refresh` | - |
 | 움직이는 배경화면 | 하위 | 개발 중 | `MP/Bot/wallpaper` | - |
-| 블로그·릴스 자동화 (OPENVIEW) | 하위 | 개발 중 | `Others/openview` (GitHub 비공개 claudedakedake-spec/openview, 클라우드판 openview-cloud) | openviewkr.blogspot.com, openview.tistory.com. 12-24 맥미니로 옮김(`mac-mini` 가지, 시험 27개 통과, 원고·릴스 제작 확인). 12-24 대표 결재로 맥 예약 켬(`yc.openview`), GitHub 예약 끔. 릴스는 일본어 마스터 홍보용으로 다시 설계 중(주소는 실제 사용자용 japanesemaster, jm은 우리 반용). 다음: 노트북 queue 받기, Blogger·티스토리 연결, Threads 개발일지(일본어 마스터 역사·만든 이유) 초안. 릴스는 일본어 마스터가 어느 정도 완성되면 대표가 시작하자고 할 때까지 보류 |
+| 블로그·릴스 자동화 (OPENVIEW) | 하위 | 개발 중 | `Others/openview` (GitHub 비공개 claudedakedake-spec/openview, 클라우드판 openview-cloud) | openviewkr.blogspot.com, openview.tistory.com. 12-24 맥미니로 옮김(`mac-mini` 가지, 시험 27개 통과, 원고·릴스 제작 확인). 12-24 대표 결재로 맥 예약 켬(`yc.openview`), GitHub 예약 끔. 릴스는 일본어 마스터 홍보용으로 다시 설계 중(주소는 실제 사용자용 japanesemaster, jm은 우리 반용). 다음: 노트북 queue 받기, Blogger 연결됨(12-24, 테스트 상태라 12-31쯤 끊김 → 개인정보 안내 페이지 게시·앱 게시·재연결 필요), 티스토리는 로그인만 됨(자동 게시 기능 미제작), Threads 개발일지(일본어 마스터 역사·만든 이유) 초안. 릴스는 일본어 마스터가 어느 정도 완성되면 대표가 시작하자고 할 때까지 보류 |
 
 ### AI과학실험부
 | 실험 | 상태 | 폴더 |
